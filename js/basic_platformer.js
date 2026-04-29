@@ -40,6 +40,7 @@ var player;
 	
 	var gravity = 1;
 	
+	var keyGrabbed = false;
 
 	interval = 1000/60;
 	timer = setInterval(animate, interval);
@@ -136,6 +137,10 @@ function animate()
 	{
 		player.x--;
 		player.vx = 0;
+		if (keyGrabbed)
+		{
+			platform1.y = 10000;
+		}
 	}
 
 	
@@ -147,9 +152,8 @@ function animate()
 	if(player.hitTestObject(goal))
 	{
 		goal.y = 10000;
+		keyGrabbed = true;
 	}
-	
-	
 
 
 
